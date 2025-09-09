@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Arsath D</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif;}
+        body {background: #f4f6f8; color: #333; font-size: 16px; line-height: 1.6;}
+        header {background: linear-gradient(135deg, #023e8a, #0077b6); color: white; padding: 1.5rem 1rem; text-align: center; position: relative;}
+        header img {width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 3px solid white; margin-bottom: 0.5rem;}
+        header h1 {font-size: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 0.3rem;}
+        header p {font-size: clamp(0.9rem, 2.5vw, 1.2rem); opacity: 0.95; margin-bottom: 0.8rem;}
+        .menu-btn {position: absolute; top: 15px; left: 15px; background: transparent; border: none; font-size: 2rem; color: white; cursor: pointer;}
+.menu {
+    display: flex;                 /* Make it flex */
+    flex-direction: column;        /* Stack items vertically */
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    position: absolute;
+    top: 55px;
+    left: 15px;
+    background: rgba(0, 119, 182, 0.95);
+    padding: 0.8rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1000; /* make sure it's above other elements */
+}
+
+.menu.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+
+        .menu a {
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.menu a:hover {
+    background: #005f86;
+    transform: scale(1.05);
+}
+
+        section {padding: 1.5rem 1rem; max-width: 1367px; margin: auto; animation: fadeIn 0.8s ease-in-out;}
+        h2 {color: #023e8a; margin-bottom: 0.8rem; font-size: clamp(1.2rem, 3vw, 1.8rem);}
+        .card {background: white; padding: 1.2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 1.2rem; transition: transform 0.3s;}
+        .card:hover {transform: translateY(-3px);}
+        .skills-list {display: flex; flex-wrap: wrap; gap: 8px;}
+        .skill {background: linear-gradient(135deg, #0077b6, #0096c7); color: white; padding: 0.3rem 0.7rem; border-radius: 20px; font-size: 0.85rem;}
+        .contact-icons {display: flex; justify-content: center; gap: 15px;}
+        .contact-icons a img {width: 26px; height: 26px;}
+        /* .project-card {border-left: 4px solid #0077b6; padding: 0.8rem; border-radius: 8px; background: #f9f9f9; margin-bottom: 0.8rem;} */
+        .project-card h3 {margin-bottom: 0.3rem; font-size: 1rem;}
+        .project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.project-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+        footer {text-align: center; padding: 0.8rem; background: #023e8a; color: white; font-size: 0.85rem;}
+        @keyframes fadeIn {from {opacity: 0; transform: translateY(15px);} to {opacity: 1; transform: translateY(0);}}
+        @media (max-width: 600px) {
+            body {font-size: 14px;}
+            .card {padding: 1rem;}
+            header img {width: 150px; height: 150px;}
+            .menu a {font-size: 0.85rem;}
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+    const menu = document.querySelector('.menu');
+    menu.classList.toggle('active');
+}
+
+        function scrollToSection(id) {
+            const section = document.querySelector(id);
+            if(section) {
+                section.scrollIntoView({behavior: 'smooth'});
+                toggleMenu();
+            }
+        }
+    </script>
+</head>
+<body>
+<header>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="menu">
+        <a onclick="scrollToSection('#about')">About</a>
+        <a onclick="scrollToSection('#experience')">Experience</a>
+        <a onclick="scrollToSection('#skills')">Technical Skills</a>
+        <a onclick="scrollToSection('#projects')">Projects</a>
+        <a onclick="scrollToSection('#certifications')">Certifications</a>
+        <a onclick="scrollToSection('#contact')">Contact</a>
+    </div>
+    <img src="IMG_20220722_143808.jpg" alt="Profile Picture">
+    <h1>Arsath D</h1>
+    <p>Data Analyst | Power BI Specialist</p>
+</header>
+<section id="about" class="card">
+    <h2>About Me</h2>
+    <p>Proactive MCA graduate with proven expertise in data analytics and business intelligence. Skilled in using Power BI, SQL, and Excel to design interactive dashboards, track KPIs, and transform complex datasets into actionable insights.</p>
+</section>
+<section id="experience" class="card">
+    <h2>Professional Experience</h2>
+    <ul>
+        <li style="list-style: none;font-size: large;"><strong>Data Analytics</strong> | VDart, Tiruchirappalli | Oct 2024 – Present
+            <ul style="padding-left:20px ;">
+                <li>Conducted client meetings to gather requirements, developing interactive and tailored Power BI dashboards that reduced report creation time by 30%.</li>
+                <li>Translated client needs into actionable data visualization solutions, enabling informed decision-making through customized dashboards.</li>
+                <li>Assigned and tracked daily student tasks, maintaining accountability through structured End-of-Day (EOD) reporting systems.</li>
+                <li>Monitored productivity and performance metrics using Excel and Power BI, generating weekly summaries to optimize workflows.</li>
+                <li>Applied SQL and DAX functions to analyze and manipulate datasets, improving data accuracy and ensuring reliable insights.</li>
+                <li>Presented actionable insights to senior management, contributing to a 15% increase in customer satisfaction following solution delivery.</li>
+            </ul>
+        </li>
+    </ul>
+</section>
+<section id="skills" class="card">
+    <h2>Technical Skills</h2>
+    <div class="skills-list">
+        <span class="skill">SQL</span>
+        <span class="skill">Python (NumPy, Pandas, Matplotlib, Seaborn)</span>
+        <span class="skill">Google Sheets</span>
+        <span class="skill">Microsoft Power BI</span>
+        <span class="skill">Tableau</span>
+        <span class="skill">DAX Studio</span>
+        <span class="skill">Excel Charts</span>
+        <span class="skill">Jupyter Notebook</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">Microsoft SQL Server</span>
+        <span class="skill">MS Office (Word, Excel, PowerPoint)</span>
+        <span class="skill">Figma</span>
+        <span class="skill">Jira</span>
+    </div>
+</section>
+<section id="projects" class="card">
+    <h2>Projects</h2>
+    <div class="project-card ">
+        <!-- <h3>T20 World Cup Cricket Data Analytics</h3> -->
+        <a href="https://github.com/login" style="text-decoration: none;color:black;font-weight: bold;">T20 World Cup Cricket Data Analytics</a>
+        <p>Created a Power BI dashboard using scraped and cleaned ESPNcricinfo data to evaluate player performance and select a top 11 team achieving a 90% projected win rate.</p>
+    </div>
+    <div class="project-card ">
+        <h3>Customer Review Analysis</h3>
+        <p>Developed Power BI visualizations to transform raw customer review data into actionable insights and integrated live data sources for real-time analytics.</p>
+    </div>
+    <div class="project-card ">
+        <h3>HR Data Analytics</h3>
+        <p>Built an interactive dashboard to track employee performance, attendance, and leave records, streamlining HR reporting and saving 15 hours per month.</p>
+    </div>
+    <div class="project-card ">
+        <h3>Financial Crime Detecting Application</h3>
+        <p>Developed a predictive model using machine learning algorithms to prevent financial fraud and created a Streamlit UI for interactive analysis.</p>
+    </div>
+</section>
+<section id="certifications" class="card">
+    <h2>Certifications</h2>
+    <ul style="padding-left:20px ;">
+        <li>PwC Power BI Job Simulation – Forage</li>
+        <li>Power BI Data Analytics for All Levels</li>
+        <li>SQL Beginner to Advanced</li>
+        <li>Python for Data Analysis</li>
+    </ul>
+</section>
+<section id="contact" class="card">
+    <h2>Contact</h2>
+    <div class="contact-icons">
+        <a href="mailto:mohamedarsath1204@gmail.com"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon"></a>
+        <a href="http://www.linkedin.com/in/arsath-d-687429230" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn Icon"></a>
+        <a href="https://github.com/Arsath-D-4" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub Icon"></a>
+    </div>
+</section>
+<footer>
+    <p>© 2025 Arsath D. All rights reserved.</p>
+</footer>
+</body>
+</html>
